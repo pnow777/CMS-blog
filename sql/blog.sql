@@ -4,8 +4,8 @@
 --
 -- Host: 127.0.0.1
 -- Generation Time: Dec 20, 2025 at 02:35 PM
--- Wersja serwera: 10.4.32-MariaDB
--- Wersja PHP: 8.0.30
+-- Server version: 10.4.32-MariaDB
+-- PHP version: 8.0.30
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -24,7 +24,7 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Struktura tabeli dla tabeli `categories`
+-- Table structure for the table `categories`
 --
 
 CREATE TABLE `categories` (
@@ -45,7 +45,7 @@ INSERT INTO `categories` (`id`, `name`, `slug`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktura tabeli dla tabeli `entries`
+-- Table structure for the table `entries`
 --
 
 CREATE TABLE `entries` (
@@ -70,7 +70,7 @@ INSERT INTO `entries` (`id`, `title`, `content`, `created`, `file_name`, `catego
 -- --------------------------------------------------------
 
 --
--- Struktura tabeli dla tabeli `entry_tags`
+-- Table structure for the table `entry_tags`
 --
 
 CREATE TABLE `entry_tags` (
@@ -88,7 +88,7 @@ INSERT INTO `entry_tags` (`entry_id`, `tag_id`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktura tabeli dla tabeli `settings`
+-- Table structure for the table `settings`
 --
 
 CREATE TABLE `settings` (
@@ -109,7 +109,7 @@ INSERT INTO `settings` (`id`, `logo`, `site`, `heading`, `description`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktura tabeli dla tabeli `tags`
+-- Table structure for the table `tags`
 --
 
 CREATE TABLE `tags` (
@@ -128,7 +128,7 @@ INSERT INTO `tags` (`id`, `name`, `slug`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktura tabeli dla tabeli `users`
+-- Table structure for the table `users`
 --
 
 CREATE TABLE `users` (
@@ -145,18 +145,18 @@ INSERT INTO `users` (`id`, `login`, `password`) VALUES
 (1, 'admin', '$2y$10$LnbNHDjkEZO7vh2MTmuLEObaj2pywwluriPVhSrq2A5QGsLaWECn6');
 
 --
--- Indeksy dla zrzutów tabel
+-- Indexes for table dumps
 --
 
 --
--- Indeksy dla tabeli `categories`
+-- Indexes for the table `categories`
 --
 ALTER TABLE `categories`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `slug` (`slug`);
 
 --
--- Indeksy dla tabeli `entries`
+-- Indexes for the table `entries`
 --
 ALTER TABLE `entries`
   ADD PRIMARY KEY (`id`),
@@ -164,7 +164,7 @@ ALTER TABLE `entries`
   ADD KEY `fk_posts_categories` (`category_id`);
 
 --
--- Indeksy dla tabeli `entry_tags`
+-- Indexes for the table `entry_tags`
 --
 ALTER TABLE `entry_tags`
   ADD PRIMARY KEY (`entry_id`,`tag_id`) USING BTREE,
@@ -172,7 +172,7 @@ ALTER TABLE `entry_tags`
   ADD KEY `tag_id` (`tag_id`);
 
 --
--- Indeksy dla tabeli `settings`
+-- Indexes for the table `settings`
 --
 ALTER TABLE `settings`
   ADD PRIMARY KEY (`id`),
@@ -180,14 +180,14 @@ ALTER TABLE `settings`
   ADD UNIQUE KEY `site` (`site`) USING BTREE;
 
 --
--- Indeksy dla tabeli `tags`
+-- Indexes for the table `tags`
 --
 ALTER TABLE `tags`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `slug` (`slug`);
 
 --
--- Indeksy dla tabeli `users`
+-- Indexes for the table `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`);
