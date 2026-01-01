@@ -1,4 +1,4 @@
-# Project Name
+# CMS-blog
 
 CMS/blog in PHP with an administration panel, category and tag support, and post search
 
