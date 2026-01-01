@@ -1,0 +1,36 @@
+# Block access to sensitive folders
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block access to config, src, sql, templates
+    RewriteRule ^(config|src|sql|templates|vendor)($|/) - [F,L]
+</IfModule>
+
+# Additionally, hide .php files in the root directory if you want
+<FilesMatch "^(configuration\.php|.*\.sql)$">
+    Require all denied
+</FilesMatch>
+
+
+RewriteEngine On
+
+# --------------------------------------------
+# 1. EXCLUDE EVERYTHING THAT HAS controller=admin*
+#    (admin, adminTag, adminPost, adminUser itd.)
+# --------------------------------------------
+RewriteCond %{QUERY_STRING} (^|&)controller=admin [NC]
+RewriteRule ^$ - [L]
+
+# --------------------------------------------
+# 2. OLD ADDRESSES: ?controller=xxx&action=yyy
+# --------------------------------------------
+RewriteCond %{QUERY_STRING} (^|&)controller=([^&]+)(&|$)
+RewriteCond %{QUERY_STRING} (^|&)action=([^&]+)(&|$)
+RewriteRule ^$ index.php?path=%1/%3 [QSA,L]
+
+# --------------------------------------------
+# 3. NEW nice addresses
+# --------------------------------------------
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?path=$1 [QSA,L]
